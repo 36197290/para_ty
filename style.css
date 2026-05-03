@@ -1,0 +1,86 @@
+/* --- Estilos base (Mantenemos la estructura) --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffe6e6; /* Fondo rosita claro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden; /* Evita que salgan barras de desplazamiento con el confeti */
+}
+
+.contenedor {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 80%;
+    width: 400px;
+}
+
+h1 {
+    color: #ff4d4d;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #cc0000;
+    transform: scale(1.05);
+}
+
+/* --- Clases para ocultar/mostrar elementos --- */
+.oculto {
+    display: none;
+}
+
+.mostrar {
+    display: block;
+    margin-top: 25px;
+    font-size: 18px;
+    color: #444;
+    line-height: 1.5;
+    animation: aparecer 1s ease-in-out; /* Animación suave para el texto */
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- NUEVO: Estilos y animación para el CORAZÓN parpadeante --- */
+.corazon-contenedor {
+    margin-top: 30px;
+}
+
+.corazon {
+    font-size: 60px; /* Tamaño del corazón */
+    display: inline-block;
+    /* Llamamos a la animación de parpadeo rápido (infinite) */
+    animation: parpadeoCorazon 0.6s infinite ease-in-out alternate;
+}
+
+@keyframes parpadeoCorazon {
+    0% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1.2); /* Crece un poquito */
+        opacity: 1;             /* Brilla más */
+    }
+}
